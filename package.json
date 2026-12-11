@@ -1,0 +1,27 @@
+{
+  "name": "placido-mare",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Plácido Maré — Web 3D Sailing Experience ao longo da costa do Rio de Janeiro",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "deploy": "npm run build && wrangler deploy",
+    "bump:patch": "npm version patch --no-git-tag-version",
+    "bump:minor": "npm version minor --no-git-tag-version",
+    "bump:major": "npm version major --no-git-tag-version"
+  },
+  "dependencies": {
+    "three": "^0.180.0",
+    "tone": "^15.1.22"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7",
+    "wrangler": "^4.40.0"
+  }
+}

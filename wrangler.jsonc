@@ -1,0 +1,15 @@
+{
+  // Plácido Maré — Cloudflare Workers com Static Assets
+  // Deploy: npm run deploy  →  https://placido-mare.<subdominio-da-conta>.workers.dev
+  "name": "placido-mare",
+  "main": "dist/index.html",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  }
+  // ── Custom Domain (descomentar ao conectar o domínio já existente na conta) ──
+  // "routes": [
+  //   { "pattern": "placidomare.seu-dominio-existente.com", "custom_domain": true }
+  // ]
+}

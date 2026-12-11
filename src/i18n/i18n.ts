@@ -1,0 +1,118 @@
+export type Lang = 'pt-BR' | 'en-US' | 'zh-CN';
+
+const dict: Record<Lang, Record<string, string>> = {
+  'pt-BR': {
+    title: 'Plácido Maré', tagline: 'Uma travessia tranquila pela costa do Rio',
+    sail: 'Velejar', liveWind: 'Vento ao vivo no Rio', version: 'versão',
+    wind: 'Vento', apparent: 'Aparente', speed: 'Velocidade', heading: 'Rumo', landmark: 'Marco',
+    autoSail: 'Auto-Vela', autopilot: 'Piloto Automático', camera: 'Câmera', postcard: 'Postal',
+    menu: 'Menu', zen: 'Modo Zen (H)', close: 'Fechar',
+    weather: 'Clima e Vento', live: 'Rio ao Vivo', morning: 'Manhã', afternoon: 'Tarde Ensolarada',
+    sunset: 'Pôr do Sol Dourado', night: 'Noite', fog: 'Neblina Leve',
+    windSpeed: 'Velocidade do vento', windDir: 'Direção do vento',
+    boat: 'Barco', sailColors: 'Cores da vela', hullColor: 'Cor do casco',
+    audio: 'Áudio', musicVol: 'Música', seaVol: 'Mar', nextTrack: 'Próxima faixa', play: 'Tocar', pause: 'Pausar',
+    logbook: 'Diário de Bordo', crossings: 'Travessias registradas', noCrossings: 'Nenhuma travessia completa ainda. Vá da Barra à Praia Vermelha no modo Rio ao Vivo.',
+    teleport: 'Pontos de partida rápida', quality: 'Qualidade gráfica', low: 'Baixo', medium: 'Médio', high: 'Alto',
+    touch: 'Controles touch', about: 'Sobre esta versão',
+    arrivalTitle: 'Chegada na Praia Vermelha', arrivalBody: 'Você cruzou a costa do Rio em um Hobie 16 solo. O mar agradece.',
+    time: 'Tempo', distance: 'Distância', avgSpeed: 'Velocidade média', continueSailing: 'Continuar velejando',
+    arrivalPostcard: 'Postal da Chegada',
+    tipLuff: 'A vela está panejando — caçe ou folgue com W/S (ou ligue o Auto-Vela com T).',
+    tipNoGo: 'Você entrou na zona morta contra o vento. Camble com A/D para seguir.',
+    tipAutoTrim: 'Dica: pressione T para o Auto-Vela ajustar a vela por você.',
+    tipOptimal: 'Ângulo ótimo — a vela firma e o Hobie acelera.',
+    cam0: 'Terceira Pessoa', cam1: 'A Bordo', cam2: 'Orbital Livre', cam3: 'Cinematográfica', cam4: 'Panorâmica',
+    lm_barra: 'Quebra-Mar da Barra', lm_joatinga: 'Praia da Joatinga', lm_saoconrado: 'São Conrado • Pedra Bonita',
+    lm_doisirmaos: 'Morro Dois Irmãos', lm_leblon: 'Leblon', lm_ipanema: 'Ipanema • Ilhas Cagarras',
+    lm_arpoador: 'Pedra do Arpoador', lm_copacabana: 'Copacabana', lm_leme: 'Pedra do Leme',
+    lm_urca: 'Morro da Urca • Pão de Açúcar', lm_praiavermelha: 'Praia Vermelha',
+    stamp_largada: 'Largada na Barra', stamp_gavea: 'Sombra da Pedra da Gávea', stamp_cagarras: 'Contorno das Ilhas Cagarras',
+    stamp_arpoador: 'Pôr do Sol no Arpoador', stamp_noite: 'Velejada Noturna em Copacabana', stamp_chegada: 'Chegada na Praia Vermelha',
+    stamp_doisirmaos: 'Passagem dos Dois Irmãos', stamp_leme: 'Contorno do Leme',
+    stampUnlocked: 'Selo conquistado', track: 'Tocando', knots: 'kt',
+    controlsHint: 'A/D leme • W/S vela • T auto-vela • P piloto • C câmera • F postal • H zen',
+    rudder: 'Leme', sheet: 'Vela',
+  },
+  'en-US': {
+    title: 'Plácido Maré', tagline: 'A calm crossing along Rio’s coast',
+    sail: 'Sail', liveWind: 'Live wind in Rio', version: 'version',
+    wind: 'Wind', apparent: 'Apparent', speed: 'Speed', heading: 'Heading', landmark: 'Landmark',
+    autoSail: 'Auto-Trim', autopilot: 'Autopilot', camera: 'Camera', postcard: 'Postcard',
+    menu: 'Menu', zen: 'Zen Mode (H)', close: 'Close',
+    weather: 'Weather & Wind', live: 'Live Rio', morning: 'Morning', afternoon: 'Sunny Afternoon',
+    sunset: 'Golden Sunset', night: 'Night', fog: 'Light Fog',
+    windSpeed: 'Wind speed', windDir: 'Wind direction',
+    boat: 'Boat', sailColors: 'Sail colors', hullColor: 'Hull color',
+    audio: 'Audio', musicVol: 'Music', seaVol: 'Sea', nextTrack: 'Next track', play: 'Play', pause: 'Pause',
+    logbook: 'Logbook', crossings: 'Recorded crossings', noCrossings: 'No full crossing yet. Sail from Barra to Praia Vermelha in Live Rio mode.',
+    teleport: 'Quick start points', quality: 'Graphics quality', low: 'Low', medium: 'Medium', high: 'High',
+    touch: 'Touch controls', about: 'About this build',
+    arrivalTitle: 'Arrival at Praia Vermelha', arrivalBody: 'You crossed Rio’s coast in a solo Hobie 16. The sea thanks you.',
+    time: 'Time', distance: 'Distance', avgSpeed: 'Average speed', continueSailing: 'Keep sailing',
+    arrivalPostcard: 'Arrival Postcard',
+    tipLuff: 'The sail is luffing — trim in or out with W/S (or press T for Auto-Trim).',
+    tipNoGo: 'You entered the no-go zone. Tack with A/D to keep going.',
+    tipAutoTrim: 'Tip: press T and Auto-Trim will handle the sail for you.',
+    tipOptimal: 'Sweet spot — the sail firms up and the Hobie accelerates.',
+    cam0: 'Third Person', cam1: 'Onboard', cam2: 'Free Orbit', cam3: 'Cinematic', cam4: 'Aerial',
+    lm_barra: 'Barra Breakwater', lm_joatinga: 'Joatinga Beach', lm_saoconrado: 'São Conrado • Pedra Bonita',
+    lm_doisirmaos: 'Dois Irmãos Hill', lm_leblon: 'Leblon', lm_ipanema: 'Ipanema • Cagarras Islands',
+    lm_arpoador: 'Arpoador Rock', lm_copacabana: 'Copacabana', lm_leme: 'Leme Rock',
+    lm_urca: 'Urca Hill • Sugarloaf', lm_praiavermelha: 'Praia Vermelha',
+    stamp_largada: 'Barra Departure', stamp_gavea: 'Pedra da Gávea Shadow', stamp_cagarras: 'Rounding the Cagarras',
+    stamp_arpoador: 'Sunset at Arpoador', stamp_noite: 'Night Sail in Copacabana', stamp_chegada: 'Arrival at Praia Vermelha',
+    stamp_doisirmaos: 'Passing Dois Irmãos', stamp_leme: 'Rounding Leme',
+    stampUnlocked: 'Stamp earned', track: 'Now playing', knots: 'kt',
+    controlsHint: 'A/D rudder • W/S sail • T auto-trim • P autopilot • C camera • F postcard • H zen',
+    rudder: 'Rudder', sheet: 'Sail',
+  },
+  'zh-CN': {
+    title: 'Plácido Maré', tagline: '沿里约海岸的宁静航行',
+    sail: '启航', liveWind: '里约实时风况', version: '版本',
+    wind: '风', apparent: '视风', speed: '航速', heading: '航向', landmark: '地标',
+    autoSail: '自动调帆', autopilot: '自动驾驶', camera: '相机', postcard: '明信片',
+    menu: '菜单', zen: '禅模式 (H)', close: '关闭',
+    weather: '天气与风', live: '里约实时', morning: '清晨', afternoon: '晴朗午后',
+    sunset: '金色日落', night: '夜晚', fog: '轻雾',
+    windSpeed: '风速', windDir: '风向',
+    boat: '帆船', sailColors: '帆布颜色', hullColor: '船体颜色',
+    audio: '音频', musicVol: '音乐', seaVol: '海浪', nextTrack: '下一首', play: '播放', pause: '暂停',
+    logbook: '航海日志', crossings: '已记录的穿越', noCrossings: '尚未完成完整穿越。在“里约实时”模式下从巴拉航行到红海滩。',
+    teleport: '快速出发点', quality: '画质', low: '低', medium: '中', high: '高',
+    touch: '触摸控制', about: '关于此版本',
+    arrivalTitle: '抵达红海滩', arrivalBody: '你独自驾驶 Hobie 16 穿越了里约海岸。大海向你致谢。',
+    time: '用时', distance: '距离', avgSpeed: '平均航速', continueSailing: '继续航行',
+    arrivalPostcard: '抵达明信片',
+    tipLuff: '帆在抖动——用 W/S 收紧或放松（或按 T 开启自动调帆）。',
+    tipNoGo: '你进入了逆风禁区。用 A/D 换舷继续前进。',
+    tipAutoTrim: '提示：按 T，自动调帆会为你处理帆角。',
+    tipOptimal: '最佳角度——帆面饱满，Hobie 加速了。',
+    cam0: '第三人称', cam1: '船上视角', cam2: '自由轨道', cam3: '电影视角', cam4: '全景航拍',
+    lm_barra: '巴拉防波堤', lm_joatinga: '若阿廷加海滩', lm_saoconrado: '圣康拉多 • 佩德拉博尼塔',
+    lm_doisirmaos: '双兄弟山', lm_leblon: '勒布隆', lm_ipanema: '伊帕内玛 • 卡加拉斯群岛',
+    lm_arpoador: '阿尔波阿多尔礁石', lm_copacabana: '科帕卡巴纳', lm_leme: '莱梅礁石',
+    lm_urca: '乌尔卡山 • 糖面包山', lm_praiavermelha: '红海滩',
+    stamp_largada: '巴拉出发', stamp_gavea: '加维亚巨石的阴影', stamp_cagarras: '绕过卡加拉斯群岛',
+    stamp_arpoador: '阿尔波阿多尔的日落', stamp_noite: '科帕卡巴纳夜航', stamp_chegada: '抵达红海滩',
+    stamp_doisirmaos: '经过双兄弟山', stamp_leme: '绕过莱梅',
+    stampUnlocked: '获得印章', track: '正在播放', knots: '节',
+    controlsHint: 'A/D 舵 • W/S 帆 • T 自动调帆 • P 自动驾驶 • C 相机 • F 明信片 • H 禅模式',
+    rudder: '舵', sheet: '帆',
+  },
+};
+
+let lang: Lang = (localStorage.getItem('placidomare-lang') as Lang) || 'pt-BR';
+if (!dict[lang]) lang = 'pt-BR';
+
+export function getLang(): Lang { return lang; }
+export function setLang(l: Lang): void {
+  lang = l;
+  localStorage.setItem('placidomare-lang', l);
+  document.documentElement.lang = l;
+}
+export function t(key: string): string {
+  return dict[lang][key] ?? dict['pt-BR'][key] ?? key;
+}
+export const LANGS: Lang[] = ['pt-BR', 'en-US', 'zh-CN'];
+export const LANG_LABELS: Record<Lang, string> = { 'pt-BR': 'Português', 'en-US': 'English', 'zh-CN': '中文' };
